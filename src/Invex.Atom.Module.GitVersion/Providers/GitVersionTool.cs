@@ -23,5 +23,10 @@ internal static class GitVersionTool
     /// <summary>
     ///     The arguments passed to <c>dotnet</c> to run GitVersion and write its variables to standard output as JSON.
     /// </summary>
-    internal const string OutputJsonArguments = "gitversion --output json";
+    /// <remarks>
+    ///     <c>--telemetry-opt-out</c> stops GitVersion 7 sending sampled usage data on behalf of builds that never chose
+    ///     to run it directly. It also suppresses the telemetry notice GitVersion otherwise writes to standard error,
+    ///     and the network request a sampled run waits on before calculating the version.
+    /// </remarks>
+    internal const string OutputJsonArguments = "gitversion --output json --telemetry-opt-out";
 }

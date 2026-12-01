@@ -103,7 +103,7 @@ internal sealed class GitVersionProviderTests
 
         string
             .Join(' ', run.Args)
-            .ShouldBe("gitversion --output json");
+            .ShouldBe("gitversion --output json --telemetry-opt-out");
     }
 
     [Test]

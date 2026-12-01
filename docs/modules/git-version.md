@@ -51,6 +51,9 @@ The providers install and run a pinned version of the `GitVersion.Tool` global .
 build doesn't break when a new GitVersion major version changes its command-line arguments or output. If a different
 version is installed globally, it is replaced with the pinned version the first time GitVersion is needed.
 
+GitVersion runs with `--telemetry-opt-out`, so it sends no usage telemetry from your builds and doesn't print its
+telemetry notice.
+
 Configure it via `GitVersion.yml` in your repository root, using the configuration format of the pinned GitVersion
 version.
 
