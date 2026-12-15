@@ -199,7 +199,32 @@ internal interface IBuild : IWorkflowBuildDefinition,
                 },
                 new(nameof(PushToNuget))
                 {
-                    Options = [BuildOptions.Inject.Secret(nameof(NugetApiKey))],
+                    Options =
+                    [
+                        // NuGet trusted publishing: exchange the job's GitHub OIDC token for a short-lived nuget.org
+                        // API key, instead of storing a long-lived key as a secret.
+                        new GitHubTokenPermissionsOption(new Permissions.Exact(new()
+                        {
+                            Contents = PermissionsLevel.Read,
+                            IdTokens = PermissionsLevel.Write,
+                        })),
+                        new GitHubCustomAdditionalStep
+                        {
+                            Order = -1,
+                            Step = new Invex.StructuredText.GithubActions.GithubActionModel.Step.UsesStep
+                            {
+                                Id = "nuget-login",
+                                Name = "NuGet login",
+                                // NuGet/login v1.2.0, pinned to its commit.
+                                Uses = "NuGet/login@8d196754b4036150537f80ac539e15c2f1028841",
+                                With = new Dictionary<string, Template>
+                                {
+                                    ["user"] = Tex.Variable("NUGET_USER"),
+                                },
+                            },
+                        },
+                        BuildOptions.Inject.Param(nameof(NugetApiKey), Tex.StepOutput("nuget-login", "NUGET_API_KEY")),
+                    ],
                 },
                 new(nameof(PushToRelease))
                 {
