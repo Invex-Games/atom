@@ -1,8 +1,4 @@
-﻿using System.Reflection;
-using System.Runtime.Versioning;
-using Invex.Atom.Workflows.Options;
-
-namespace Invex.Atom.Workflows.Tests;
+﻿namespace Invex.Atom.Workflows.Tests;
 
 [TestFixture]
 public class SetupDotnetOptionsTests
