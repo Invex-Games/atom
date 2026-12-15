@@ -47,6 +47,15 @@ BuildOptions.Steps.SetupDotnet.Dotnet100X()
 BuildOptions.Steps.SetupDotnet.Dotnet110X()
 ```
 
+To install the SDK for the .NET version that your build project targets, leave out the version. For a `net10.0`
+build project this installs `10.0.x`, so the job always has the runtime the build needs, even after you retarget it and regenerate the workflows.
+Pass a major version to install another one:
+
+```csharp
+BuildOptions.Steps.SetupDotnet.Dotnet()   // the build project's version, e.g. 10.0.x
+BuildOptions.Steps.SetupDotnet.Dotnet(11) // 11.0.x
+```
+
 For a preview or release-candidate SDK, pass an exact version, or a version pattern with a quality:
 
 ```csharp

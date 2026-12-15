@@ -272,6 +272,25 @@ public static class WorkflowBuildOptionsExtensions
                 };
 
             /// <summary>
+            ///     Creates a step that installs the latest SDK for a .NET major version (e.g., <c>10.0.x</c>).
+            /// </summary>
+            /// <param name="majorVersion">
+            ///     The .NET major version to install. If null, the major version that the build project running Atom
+            ///     targets is used (for example, 10 for a <c>net10.0</c> build project), so the job has the SDK and
+            ///     runtime that the build needs.
+            /// </param>
+            /// <param name="quality">An optional SDK quality channel (e.g., preview, GA).</param>
+            /// <param name="cache">Whether to enable NuGet package caching.</param>
+            /// <param name="lockFile">An optional path to a lock file used as the cache key.</param>
+            /// <returns>A <see cref="SetupDotnetStep" /> option.</returns>
+            public SetupDotnetStep Dotnet(
+                int? majorVersion = null,
+                SetupDotnetStep.DotnetQuality? quality = null,
+                bool cache = false,
+                string? lockFile = null) =>
+                new($"{majorVersion ?? BuildProjectDotnetVersion.GetMajorVersion()}.0.x", quality, cache, lockFile);
+
+            /// <summary>
             ///     Creates a step that installs a custom .NET SDK version.
             /// </summary>
             /// <param name="dotnetVersion">An optional expression that resolves to the SDK version to install.</param>
